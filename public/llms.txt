@@ -1,0 +1,57 @@
+# Roman Ožana
+
+> Full-stack developer from Prague, Czech Republic, building web applications and services since 2009. Co-founder and main developer of Testomato, long-time lead developer of Zdroják.cz and author of open-source packages for JavaScript, PHP and Rust.
+
+- Full name: Ing. Roman Ožana (also known online as OzzyCzech)
+- Works mostly in PHP and TypeScript across the whole stack, and uses AI tools like Claude Code and Codex every day
+- Likes small, efficient teams and products that stay simple
+- Languages: Czech (native), English (communicative), German (beginner)
+- Education: Master's degree in Geoinformatics, VŠB – Technical University of Ostrava (2002–2007)
+- Email: roman@ozana.cz
+
+## Work experience
+
+- Testomato s.r.o. (2012–present): co-founder and main developer of a SaaS platform for website monitoring and testing; architecture, API, frontend, infrastructure and CI/CD
+- Devel.cz Lab s.r.o. (2011–present): full-stack developer of Zdroják.cz, a Czech magazine about software development; custom WordPress theme and plugins
+- Freelance web developer (2009–present)
+- Intergraph s.r.o. (2010–2011): application engineer, C# / .NET
+- Skvely.CZ s.r.o. (2009–2010): PHP developer, custom web applications and Magento modules
+
+## Tech stack
+
+- AI: Claude, Claude Code, OpenAI, Codex
+- Languages: PHP, TypeScript, Rust, JavaScript, HTML, CSS
+- Backend: Nette, Node.js, Bun, Symfony
+- Frontend: Vue, Tailwind CSS, Astro, React, Svelte
+- Databases: MongoDB, MariaDB, Redis
+- Testing: Vitest, PHPUnit, Puppeteer
+- Tooling and platforms: Vite, Biome, npm, Make, Docker, Git, macOS, Linux
+
+## Pages
+
+- [Resume](https://ozana.cz/resume/): work experience, tech stack, education and languages
+- [Resume (PDF)](https://ozana.cz/cv.pdf): printable version
+- [Projects](https://ozana.cz/projects/): Testomato, Zdroják.cz, open-source packages and latest articles
+- [Contact](https://ozana.cz/contact/): contact details and current availability
+
+## Projects
+
+- [Testomato](https://testomato.com): cloud service that continuously monitors websites and alerts users to issues
+- [Zdroják.cz](https://zdrojak.cz): Czech magazine focused on software development
+- [ftpsync](https://github.com/OzzyCzech/ftpsync): fast hash-based FTP/FTPS deploy tool written in Rust
+- [wticons](https://github.com/OzzyCzech/wticons): website technology icons for Astro and React
+- [mock-to-openapi](https://github.com/OzzyCzech/mock-to-openapi): CLI and library converting JSON mock objects to OpenAPI schemas
+- [readtube](https://github.com/OzzyCzech/readtube): YouTube transcript downloader for humans and AI agents
+- [mreader](https://github.com/OzzyCzech/mreader): extracts clean Markdown from any URL
+- [potrans](https://github.com/OzzyCzech/potrans): command-line Gettext translation with Google Translator or DeepL
+- [icalparser](https://github.com/OzzyCzech/icalparser): simple iCal parser for PHP
+
+## Elsewhere
+
+- [GitHub](https://github.com/OzzyCzech)
+- [npm](https://www.npmjs.com/~ozzyczech)
+- [Packagist](https://packagist.org/users/OzzyCzech/packages/)
+- [Articles on Zdroják.cz](https://zdrojak.cz/autori/roman-ozana/): web development, DevOps and security (in Czech)
+- [Blog](https://ozzyczech.cz/)
+- [LinkedIn](https://www.linkedin.com/in/roman-ozana)
+- [Stack Overflow](https://stackoverflow.com/users/355316/ozzyczech)
