@@ -49,10 +49,10 @@ const require = createRequire(import.meta.url);
  * fonts installed on the build machine.
  */
 const FONTS = [
-	{pkg: "inter", file: "inter-latin-400-normal.woff", name: "Inter", weight: 400},
-	{pkg: "inter", file: "inter-latin-700-normal.woff", name: "Inter", weight: 700},
-	{pkg: "inter", file: "inter-latin-ext-400-normal.woff", name: "InterExt", weight: 400},
-	{pkg: "inter", file: "inter-latin-ext-700-normal.woff", name: "InterExt", weight: 700},
+	{pkg: "inter", file: "inter-latin-400-normal.woff2", name: "Inter", weight: 400},
+	{pkg: "inter", file: "inter-latin-700-normal.woff2", name: "Inter", weight: 700},
+	{pkg: "inter", file: "inter-latin-ext-400-normal.woff2", name: "InterExt", weight: 400},
+	{pkg: "inter", file: "inter-latin-ext-700-normal.woff2", name: "InterExt", weight: 700},
 ] as const;
 
 const SANS = "Inter, InterExt";
