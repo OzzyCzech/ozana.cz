@@ -12,7 +12,7 @@ export async function GET() {
 		.addAddress("", "Prague", "Czech Republic", "14000", "Czech Republic")
 		.addURL("https://ozana.cz", "WORK")
 		.addSocial("https://github.com/OzzyCzech", "GitHub", "OzzyCzech")
-		.addSocial("https://stackoverflow.com/users/355316/ozzyczech", "StackOverflow", "OzzyCzech")
+		.addSocial("https://stackoverflow.com/users/ozzyczech", "StackOverflow", "OzzyCzech")
 		.addSocial("https://www.linkedin.com/in/roman-ozana", "LinkedIn", "Roman Ožana")
 		.addNickname("OzzyCzech")
 		.addPhoto(await readFileAsync(photo, { encoding: "base64", flag: "r" }), "JPEG")
