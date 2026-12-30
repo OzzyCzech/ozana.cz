@@ -5,6 +5,9 @@ import screenshot from "./../testomato/testomato.png";
 import Tags from "../card/Tags.astro";
 import WebsiteLink from "../card/WebsiteLink.astro";
 import WebsiteImage from "../card/WebsiteImage.astro";
+import { getLang } from "../../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 ---
 
 <WebsiteCard>
@@ -24,13 +27,25 @@ import WebsiteImage from "../card/WebsiteImage.astro";
 		</a>
 
 		<p class="leading-relaxed text-slate-600">
-			As a <strong>co-founder and main developer</strong>, I’ve been with <a href="https://testomato.com" target="_blank" rel="noopener">Testomato</a> from
-			the beginning. Testomato is a cloud-based service that continuously monitors websites, checking them as often as 300 times per day,
-			and instantly alerts users to any issues. It’s built to be simple, reliable, and efficient.
+			{lang === "cs" ? (
+				<Fragment>
+					Jsem <strong>spoluzakladatelem a&nbsp;hlavním vývojářem</strong> <a href="https://testomato.com" target="_blank" rel="noopener">Testomata</a>,
+					cloudové služby pro automatizovaný monitoring webů. Testomato kontroluje weby až 300krát denně a&nbsp;včas upozorňuje
+					na výpadky, chyby a&nbsp;další problémy. Od samého začátku se starám o&nbsp;jeho technologický vývoj s&nbsp;důrazem
+					na jednoduchost, spolehlivost a&nbsp;efektivitu.
+				</Fragment>
+			) : (
+				<Fragment>
+					I'm the <strong>co-founder and main developer</strong> of <a href="https://testomato.com" target="_blank" rel="noopener">Testomato</a>,
+					a cloud service for automated website monitoring. Testomato checks websites up to 300 times a day and gives early warning
+					of outages, errors and other issues. I've been in charge of its technical development from the very beginning, with a focus
+					on simplicity, reliability and efficiency.
+				</Fragment>
+			)}
 		</p>
 
 		<Tags>
-			<li>PHP8.5</li>
+			<li>PHP8.6</li>
 			<li>Nette</li>
 			<li>TypeScript</li>
 			<li>Vue</li>

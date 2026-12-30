@@ -2,31 +2,39 @@
 import { Image } from 'astro:assets';
 import avatar from '../assets/roman-ozana.small.jpg';
 import { Download } from '@lucide/astro';
+import { getLang } from "../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const t = {
+	cs: {button: "Stáhnout fotku", menu: "Vyberte velikost fotky", small: "Avatar", medium: "Střední velikost", original: "Originál"},
+	en: {button: "Download photo", menu: "Choose photo size", small: "Avatar", medium: "Medium photo", original: "Original"},
+}[lang];
 ---
 
 <avatar-download class="w-6/12 sm:w-2/12 relative">
-	<button title="Download me" aria-label="Download avatar" type="button" aria-haspopup="true" aria-expanded="false" class="cursor-pointer">
+	<button title={t.button} aria-label={t.button} type="button" aria-haspopup="true" aria-expanded="false" class="cursor-pointer">
 		<Image src={avatar} alt="Roman Ožana" class="drop-shadow-sm rounded-full max-w-full h-auto align-middle border-none border" width={512} height={512} loading="eager" fetchpriority="high"/>
 	</button>
 
-	<div role="menu" aria-label="Download avatar" class="absolute top-full left-1/2 -translate-x-1/2 z-10 w-48 mt-2 bg-white rounded-sm divide-y divide-slate-100 shadow-sm hidden">
+	<div role="menu" aria-label={t.menu} class="absolute top-full left-1/2 -translate-x-1/2 z-10 w-64 mt-2 bg-white rounded-sm divide-y divide-slate-100 shadow-sm hidden">
 		<ul class="py-1 text-sm text-slate-700">
 			<li role="none">
 				<a role="menuitem" class="flex items-center gap-2 py-2 px-4 hover:bg-slate-100 hover:no-underline" href="/img/roman-ozana.small.jpg" download>
 					<Download class="size-5"/>
-					Download avatar
+					{t.small}
 				</a>
 			</li>
 			<li role="none">
 				<a role="menuitem" class="flex items-center gap-2 py-2 px-4 hover:bg-slate-100 hover:no-underline" href="/img/roman-ozana.medium.jpg" download>
 					<Download class="size-5"/>
-					Download medium
+					{t.medium}
 				</a>
 			</li>
 			<li role="none">
 				<a role="menuitem" class="flex items-center gap-2 py-2 px-4 hover:bg-slate-100 hover:no-underline" href="/img/roman-ozana.jpg" download>
 					<Download class="size-5"/>
-					Download original
+					{t.original}
 				</a>
 			</li>
 		</ul>

@@ -5,28 +5,34 @@ import Footer from '../components/Footer.astro';
 import { Image } from "astro:assets";
 import { ArrowLeft } from "@lucide/astro";
 import dino from '../assets/favicon.svg';
+import { PAGES } from "../lib/i18n";
+
+/** Vercel serves this one page for every unknown address, so it speaks both languages. */
 ---
 
 <Layout
-	title="Page not found – Ing. Roman Ožana"
-	description="The page you are looking for does not exist."
+	title="Stránka nenalezena / Page not found – Ing. Roman Ožana"
+	description="Stránka, kterou hledáte, neexistuje. The page you are looking for does not exist."
 	noindex>
 	<Header/>
 	<main id="main" class="container mx-auto p-4 self-center text-center">
 		<Image src={dino} alt="" class="mx-auto mb-6 size-28 opacity-80"/>
 
 		<p class="font-mono text-sm font-semibold tracking-widest text-slate-600">404</p>
-		<h1 class="mt-2 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">Page not found</h1>
+		<h1 class="mt-2 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">Stránka nenalezena</h1>
 		<p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-slate-600 text-pretty">
+			Stránka, kterou hledáte, neexistuje nebo se přestěhovala. Nenašel ji ani dinosaurus.
+		</p>
+		<p lang="en" class="mx-auto mt-4 max-w-md leading-relaxed text-slate-600 text-pretty">
 			The page you are looking for doesn't exist or has moved. The dino didn't find it either.
 		</p>
 
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<a href="/" class="btn btn-lg">
+			<a href={PAGES.home.cs} class="btn btn-lg">
 				<ArrowLeft class="size-4" aria-hidden="true"/>
-				Back to homepage
+				Na úvodní stránku
 			</a>
-			<a href="/projects/" class="btn-ghost">See projects</a>
+			<a href={PAGES.home.en} lang="en" hreflang="en" class="btn-ghost">English homepage</a>
 		</div>
 	</main>
 	<Footer/>

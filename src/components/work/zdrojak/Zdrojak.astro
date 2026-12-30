@@ -5,6 +5,9 @@ import screenshot from "../zdrojak/zdrojak.png";
 import Tags from "../card/Tags.astro";
 import WebsiteLink from "../card/WebsiteLink.astro";
 import WebsiteImage from "../card/WebsiteImage.astro";
+import { getLang } from "../../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 ---
 
 <WebsiteCard>
@@ -23,15 +26,26 @@ import WebsiteImage from "../card/WebsiteImage.astro";
 		</a>
 
 		<p class="leading-relaxed text-slate-600">
-			<a href="https://zdrojak.cz" target="_blank" rel="noopener">Zdroják.cz</a> is one of the most recognized Czech magazines focused on
-			software development. I’ve been part of the team since its <abbr title="In year 2013">relaunch</abbr>,
-			working as the <strong>lead developer</strong> and <strong>site administrator</strong>. The current version runs on WordPress,
-			enhanced with a range of custom-built plugins, WordPress modifications, and optimizations.
+			{lang === "cs" ? (
+				<Fragment>
+					<a href="https://zdrojak.cz" target="_blank" rel="noopener">Zdroják.cz</a> patří k&nbsp;nejznámějším českým magazínům
+					o&nbsp;vývoji softwaru. Od znovuspuštění Zdrojáku v&nbsp;roce 2013 působím v&nbsp;týmu jako <strong>hlavní
+					vývojář</strong> a&nbsp;<strong>správce webu</strong>. Současná verze běží na WordPressu s&nbsp;řadou pluginů, úprav
+					a&nbsp;optimalizací na míru.
+				</Fragment>
+			) : (
+				<Fragment>
+					<a href="https://zdrojak.cz" target="_blank" rel="noopener">Zdroják.cz</a> is one of the most recognized Czech magazines focused on
+					software development. I’ve been part of the team since its <abbr title="In year 2013">relaunch</abbr>,
+					working as the <strong>lead developer</strong> and <strong>site administrator</strong>. The current version runs on WordPress,
+					enhanced with a range of custom-built plugins, WordPress modifications, and optimizations.
+				</Fragment>
+			)}
 		</p>
 
 		<Tags>
 			<li>WordPress</li>
-			<li>PHP8.5</li>
+			<li>PHP8.6</li>
 			<li>MariaDB</li>
 			<li>Tailwind CSS</li>
 			<li>Docker</li>

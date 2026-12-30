@@ -1,8 +1,47 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../Header.astro";
 import { ArrowUpRight, Bookmark, Mail, MapPin, Phone } from '@lucide/astro';
-import Availability from "../components/Availability.astro";
+import Availability from "../Availability.astro";
+import Footer from "../Footer.astro";
+import { getLang } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const t = {
+	cs: {
+		title: "Kontakt – Ing. Roman Ožana",
+		description: "Spojte se s Romanem Ožanou, full-stack vývojářem z Prahy – e-mail, telefon, vCard a profily na sítích.",
+		heading: "Pište, volejte",
+		intro: "Ať už máte projekt, dotaz, nebo mě chcete jen pozdravit, ozvěte se kdykoli.",
+		sendEmail: "Napsat e-mail",
+		addContact: "Přidat do kontaktů",
+		elsewhere: "Najdete mě i tady",
+		details: "Kontaktní údaje",
+		email: "E-mail",
+		phone: "Telefon",
+		location: "Místo",
+		city: "Praha, Česká republika",
+		id: "IČO:",
+		idTitle: "Identifikační číslo osoby",
+	},
+	en: {
+		title: "Contact – Ing. Roman Ožana",
+		description: "Get in touch with Roman Ožana, Full-Stack Developer based in Prague – e-mail, phone, vCard and social profiles.",
+		heading: "Let's get in touch",
+		intro: "Feel free to reach out anytime, whether it's a project, a question or just a hello.",
+		sendEmail: "Send an email",
+		addContact: "Add to contacts",
+		elsewhere: "Elsewhere",
+		details: "Contact details",
+		email: "Email",
+		phone: "Phone",
+		location: "Location",
+		city: "Prague, Czech Republic",
+		id: "IN:",
+		idTitle: "Registration number",
+	},
+}[lang];
 
 const profiles = [
 	{label: 'GitHub', href: 'https://github.com/OzzyCzech'},
@@ -10,9 +49,7 @@ const profiles = [
 	{label: 'Stack Overflow', href: 'https://stackoverflow.com/users/355316/ozzyczech'},
 ];
 ---
-<Layout
-	title="Contact – Ing. Roman Ožana"
-	description="Get in touch with Roman Ožana, Full-Stack Developer based in Prague – e-mail, phone, vCard and social profiles.">
+<Layout title={t.title} description={t.description}>
 
 	<Header/>
 
@@ -21,23 +58,23 @@ const profiles = [
 
 			<section>
 				<Availability/>
-				<h1 class="mt-5 text-3xl md:text-5xl font-bold tracking-tight text-slate-900">Let's get in touch</h1>
+				<h1 class="mt-5 text-3xl md:text-5xl font-bold tracking-tight text-slate-900">{t.heading}</h1>
 				<p class="mt-4 max-w-md text-lg leading-relaxed text-slate-600 text-pretty">
-					Feel free to reach out anytime, whether it's a project, a question or just a hello.
+					{t.intro}
 				</p>
 
 				<div class="mt-8 flex flex-wrap items-center gap-3">
 					<a href="mailto:roman@ozana.cz" class="btn btn-lg">
 						<Mail class="size-4" aria-hidden="true"/>
-						Send an email
+						{t.sendEmail}
 					</a>
 					<a href="/ozana.vcf" download="Roman Ožana.vcf" class="btn-ghost">
 						<Bookmark class="size-4" aria-hidden="true"/>
-						Add to contacts
+						{t.addContact}
 					</a>
 				</div>
 
-				<h2 class="mt-12 text-xs font-medium uppercase tracking-wider text-slate-500">Elsewhere</h2>
+				<h2 class="mt-12 text-xs font-medium uppercase tracking-wider text-slate-500">{t.elsewhere}</h2>
 				<ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
 					{profiles.map(({label, href}) => (
 						<li>
@@ -50,40 +87,41 @@ const profiles = [
 				</ul>
 			</section>
 
-			<section aria-label="Contact details" class="contact-panel">
+			<section aria-label={t.details} class="contact-panel">
 				<a href="mailto:roman@ozana.cz" class="contact-row">
 					<Mail class="size-5 text-slate-500" aria-hidden="true"/>
 					<span>
-						<span class="block text-sm text-slate-600">Email</span>
+						<span class="block text-sm text-slate-600">{t.email}</span>
 						<span class="block font-semibold text-slate-900">roman@ozana.cz</span>
 					</span>
 				</a>
 				<a href="tel:+420605783455" class="contact-row">
 					<Phone class="size-5 text-slate-500" aria-hidden="true"/>
 					<span>
-						<span class="block text-sm text-slate-600">Phone</span>
+						<span class="block text-sm text-slate-600">{t.phone}</span>
 						<span class="block font-semibold text-slate-900">+420 605 783 455</span>
 					</span>
 				</a>
 				<div class="contact-row">
 					<MapPin class="size-5 text-slate-500" aria-hidden="true"/>
 					<span>
-						<span class="block text-sm text-slate-600">Location</span>
-						<span class="block font-semibold text-slate-900">Prague, Czech Republic</span>
+						<span class="block text-sm text-slate-600">{t.location}</span>
+						<span class="block font-semibold text-slate-900">{t.city}</span>
 					</span>
 				</div>
 
 				<p class="mt-1 border-t border-slate-900/[0.06] px-6 pt-4 text-sm text-slate-600">
-					IN:&nbsp;<a href="https://rzp.gov.cz/verejne-udaje/cs/udaje/vyber-subjektu;ico=87098504" title="Registration number" target="_blank" rel="noopener" class="link hover:text-slate-900">87098504</a>
+					{t.id}&nbsp;<a href="https://rzp.gov.cz/verejne-udaje/cs/udaje/vyber-subjektu;ico=87098504" title={t.idTitle} target="_blank" rel="noopener" class="link hover:text-slate-900">87098504</a>
 				</p>
 			</section>
 
 		</div>
 	</main>
+	<Footer/>
 </Layout>
 
 <style>
-	@reference "../styles/global.css";
+	@reference "../../styles/global.css";
 
 	/* one glass panel, same language as the header bar and mobile menu */
 	.contact-panel {

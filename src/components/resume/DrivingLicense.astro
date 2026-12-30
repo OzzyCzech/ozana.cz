@@ -1,8 +1,13 @@
+---
+import { getLang } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+---
 <!-- print/PDF only: expected on a Czech CV, odd on a website -->
 <section class="hidden print:block">
-	<h2 class="section-title mb-4">Additional Info</h2>
+	<h2 class="section-title mb-4">{lang === "cs" ? "Další informace" : "Additional Info"}</h2>
 	<div class="flex items-center justify-between">
-		<span class="text-base text-slate-600">Driving license</span>
+		<span class="text-base text-slate-600">{lang === "cs" ? "Řidičský průkaz" : "Driving license"}</span>
 		<span class="text-sm text-slate-600">B</span>
 	</div>
 </section>

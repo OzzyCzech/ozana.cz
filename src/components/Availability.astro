@@ -1,12 +1,15 @@
 ---
 /** Availability badge on the homepage and contact page; change the status here only. */
+import { getLang } from "../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 ---
 <p class="availability">
 	<span class="relative flex size-2" aria-hidden="true">
 		<span class="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 animate-ping motion-reduce:hidden"></span>
 		<span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
 	</span>
-	Available for new projects
+	{lang === "cs" ? "Přijímám nové projekty" : "Available for new projects"}
 </p>
 
 <style>

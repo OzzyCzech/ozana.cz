@@ -1,6 +1,6 @@
 name: Deploy
 
-# Builds the site, prints the resume to cv.pdf from that same build and ships
+# Builds the site, prints the resume to PDF in both languages from that same build and ships
 # the result to Vercel as a prebuilt deployment. Production on main, a preview
 # deployment for pull requests and manual runs on any other branch. The weekly run refreshes
 # build-time data (GitHub stars, Zdroják articles, years of experience).
@@ -49,13 +49,13 @@ jobs:
       - name: Build
         run: pnpm exec vercel build ${VERCEL_PROD:+--prod} --token="$VERCEL_TOKEN"
         env:
-          # repo cards on /projects/; don't rely on vercel pull, sensitive vars come back empty
+          # repo cards on the projects page; don't rely on vercel pull, sensitive vars come back empty
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # No Playwright browser install: bin/cv.mjs prints with the Google Chrome that ships on
       # ubuntu-latest. `playwright install --with-deps` ran apt-get on every deploy and the
       # Ubuntu mirror has at times taken over ten minutes to serve a few font packages.
-      - name: Print resume to cv.pdf
+      - name: Print resumes to PDF
         run: node bin/cv.mjs .vercel/output/static
 
       - name: Deploy

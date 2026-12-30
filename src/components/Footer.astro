@@ -1,10 +1,28 @@
+---
+import { findTranslations, getLang } from "../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+/** The same page in the other language, where there is one. */
+const translations = findTranslations(Astro.url.pathname);
+const other = lang === "cs"
+	? {lang: "en", label: "English", href: translations?.en}
+	: {lang: "cs", label: "Česky", href: translations?.cs};
+---
+
 <footer class="print:hidden mt-16">
-	<nav aria-label="Social" class="px-4 w-full max-w-screen-lg mx-auto py-10 flex items-center justify-center gap-3 text-sm text-slate-600">
+	<nav aria-label={lang === "cs" ? "Profily a jazyk" : "Profiles and language"} class="px-4 w-full max-w-screen-lg mx-auto py-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm text-slate-600">
 		<a href="https://github.com/OzzyCzech/" target="_blank" rel="noopener" class="footer-link">GitHub</a>
 		<span class="text-slate-400" aria-hidden="true">&bull;</span>
 		<a href="https://stackoverflow.com/users/355316/ozzyczech" target="_blank" rel="noopener" class="footer-link">StackOverflow</a>
 		<span class="text-slate-400" aria-hidden="true">&bull;</span>
 		<a href="https://www.linkedin.com/in/roman-ozana" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
+		{other.href && (
+			<Fragment>
+				<span class="text-slate-400" aria-hidden="true">&bull;</span>
+				<a href={other.href} hreflang={other.lang} lang={other.lang} data-language-switch class="footer-link">{other.label}</a>
+			</Fragment>
+		)}
 	</nav>
 </footer>
 
@@ -15,3 +33,11 @@
 		@apply no-underline hover:underline text-slate-600 hover:text-slate-900 transition-colors;
 	}
 </style>
+
+<script>
+	// remembered for the language redirects of "/" in vercel.json
+	document.querySelector<HTMLAnchorElement>('[data-language-switch]')?.addEventListener('click', ({currentTarget}) => {
+		const {hreflang} = currentTarget as HTMLAnchorElement;
+		document.cookie = `lang=${hreflang}; path=/; max-age=31536000; samesite=lax`;
+	});
+</script>

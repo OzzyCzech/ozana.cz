@@ -29,10 +29,12 @@
 
 ## Pages
 
-- [Resume](https://ozana.cz/resume/): work experience, tech stack, education and languages
+- [Resume](https://ozana.cz/en/resume/): work experience, tech stack, education and languages
 - [Resume (PDF)](https://ozana.cz/cv.pdf): printable version
-- [Projects](https://ozana.cz/projects/): Testomato, Zdroják.cz, open-source packages and latest articles
-- [Contact](https://ozana.cz/contact/): contact details and current availability
+- [Projects](https://ozana.cz/en/projects/): Testomato, Zdroják.cz, open-source packages and latest articles
+- [Contact](https://ozana.cz/en/contact/): contact details and current availability
+
+Czech versions: [home](https://ozana.cz/), [resume](https://ozana.cz/zivotopis/) ([PDF](https://ozana.cz/zivotopis.pdf)), [projects](https://ozana.cz/projekty/), [contact](https://ozana.cz/kontakt/)
 
 ## Projects
 

@@ -1,0 +1,156 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import WorkExperiences from "../resume/WorkExperiences.astro";
+import OpenSource from "../resume/OpenSource.astro";
+import TechStack from "../resume/TechStack.astro";
+import Headline from "../resume/Headline.astro";
+import Language from "../resume/Language.astro";
+import DrivingLicense from "../resume/DrivingLicense.astro";
+import Education from "../resume/Education.astro";
+import { ArrowRight, Download } from "@lucide/astro";
+import { getLang, PAGES } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const t = {
+	cs: {
+		title: "Životopis – Ing. Roman Ožana",
+		description: "Životopis Romana Ožany, full-stack vývojáře z Prahy, který tvoří pro web od roku 2009 – praxe, technologie, vzdělání a jazyky.",
+		download: "Stáhnout PDF",
+		downloadBottom: "Stáhnout jako PDF",
+		/** Printed from this page by bin/cv.mjs. */
+		pdf: "/zivotopis.pdf",
+		pdfName: "Životopis",
+		contact: "Napište mi",
+		/** The subtitle; a click cycles through them. */
+		lines: [
+			'Tvořím pro web od roku 2009',
+			'Rozbíjím web od roku 2009',
+			'Od roku 2009 googlím odpovědi ze Stack Overflow',
+			'Sériově vyrábím bugy od roku 2009',
+			'Od roku 2009 zavírám 1 000 záložek v prohlížeči',
+			'U mě to funguje od roku 2009',
+			'Měním kávu v kód od roku 2009',
+			'Bojuji s CSS od roku 2009',
+			'git push --force od roku 2009',
+			'rm -rf node_modules od roku 2009',
+		],
+	},
+	en: {
+		title: "Resume – Ing. Roman Ožana",
+		description: "Resume of Roman Ožana, Full-Stack Developer from Prague building for the web since 2009 – work experience, tech stack, education and languages.",
+		download: "Download PDF",
+		downloadBottom: "Download as PDF",
+		pdf: "/cv.pdf",
+		pdfName: "Resume",
+		contact: "Get in touch",
+		lines: [
+			'Building things for the web since 2009',
+			'Breaking things on the web since 2009',
+			'Googling Stack Overflow since 2009',
+			'Mass-producing bugs since 2009',
+			'Closing 1000 browser tabs since 2009',
+			'It works on my local since 2009',
+			'Turning coffee into code since 2009',
+			'Fighting CSS since 2009',
+			'git push --force since 2009',
+			'rm -rf node_modules since 2009',
+		],
+	},
+}[lang];
+
+const pdfName = `${t.pdfName} - Ing. Roman Ožana - ${new Date().getFullYear()}.pdf`;
+
+const years = new Date().getFullYear() - 2009;
+---
+
+<Layout title={t.title} description={t.description}>
+	<Header/>
+
+	<main id="main" class="container px-4 mx-auto max-w-screen-lg">
+		<div class="py-10 md:py-16 lg:py-20 print:py-4 text-center">
+			<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">Ing. Roman Ožana</h1>
+			<p class="mt-3 text-muted-foreground text-lg cursor-pointer select-none print:hidden" id="subtitle" data-lines={JSON.stringify(t.lines)} role="button" tabindex="0">{t.lines[0]}</p>
+			<p class="mt-3 text-muted-foreground text-lg hidden print:block">{t.lines[0]}</p>
+
+			<!-- on-screen summary; the print version has its own in Headline -->
+			<p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 text-pretty print:hidden">
+				{lang === "cs" ? (
+					<Fragment>
+						Jsem full-stack vývojář z&nbsp;Prahy. Webové aplikace a&nbsp;služby tvořím přes {years} let.
+						Spoluzaložil jsem <a href="https://testomato.com" target="_blank" rel="noopener" class="link">Testomato</a> a&nbsp;vedu jeho vývoj.
+						Dlouhodobě mám na starosti i&nbsp;vývoj webu <a href="https://zdrojak.cz" target="_blank" rel="noopener" class="link">Zdroják.cz</a>. Pracuji především v&nbsp;PHP a&nbsp;TypeScriptu.
+						Mám rád malé, efektivní týmy a&nbsp;produkty, které zůstávají jednoduché.
+					</Fragment>
+				) : (
+					<Fragment>
+						Full-stack developer from Prague with over {years} years of building web applications and services.
+						Co-founder and main developer of <a href="https://testomato.com" target="_blank" rel="noopener" class="link">Testomato</a> and long-time
+						lead developer of <a href="https://zdrojak.cz" target="_blank" rel="noopener" class="link">Zdroják.cz</a>, working mostly in PHP and TypeScript.
+						I like small, efficient teams and products that stay simple.
+					</Fragment>
+				)}
+			</p>
+
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-3 print:hidden">
+				<a href={t.pdf} download={pdfName} class="btn btn-lg">
+					<Download class="size-4" aria-hidden="true"/>
+					{t.download}
+				</a>
+				<a href={PAGES.contact[lang]} class="btn-ghost">
+					{t.contact}
+					<ArrowRight class="size-4" aria-hidden="true"/>
+				</a>
+			</div>
+		</div>
+
+		<script>
+			const el = document.getElementById('subtitle');
+			const lines: string[] = JSON.parse(el?.dataset.lines ?? '[]');
+			let i = 0;
+			function cycle() {
+				if (!el) return;
+				i = (i + 1) % lines.length;
+				el.style.opacity = '0';
+				setTimeout(() => {
+					el.textContent = lines[i] ?? '';
+					el.style.opacity = '1';
+				}, 150);
+			}
+			el?.addEventListener('click', cycle);
+			el?.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					cycle();
+				}
+			});
+			if (el) el.style.transition = 'opacity 150ms ease';
+		</script>
+
+		<div class="space-y-16 pb-16 print:space-y-8 print:pb-0">
+			<Headline/>
+			<WorkExperiences/>
+			<OpenSource/>
+			<TechStack/>
+
+			<div class="grid gap-16 md:gap-12 md:grid-cols-2">
+				<Education/>
+				<div class="space-y-12">
+					<Language/>
+					<DrivingLicense/>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="text-center my-12 print:hidden">
+			<a href={t.pdf} download={pdfName} class="btn btn-lg">
+				<Download class="size-4" aria-hidden="true"/>
+				{t.downloadBottom}
+			</a>
+		</div>
+	</main>
+	<Footer/>
+</Layout>

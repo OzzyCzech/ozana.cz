@@ -1,6 +1,9 @@
 ---
 import { fetchRepo } from '../../../lib/github';
 import type { GitHubRepo as GitHubRepoType } from '../../../lib/github';
+import { getLang, plural } from "../../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 
 export interface Props {
 	url: string;
@@ -91,11 +94,11 @@ if (totalBytes > 0) {
 	</header>
 
 	<div>
-		<p class="text-sm text-slate-600 leading-relaxed flex-1 mb-4">{description}</p>
+		<p lang="en" class="text-sm text-slate-600 leading-relaxed flex-1 mb-4">{description}</p>
 
 		<div class="flex gap-3 text-xs text-slate-500">
-			<span>{stars} star{stars !== 1 ? 's' : ''}</span>
-			<span>{forks} fork{forks !== 1 ? 's' : ''}</span>
+			<span>{plural(lang, stars, lang === "cs" ? {one: "hvězda", few: "hvězdy", other: "hvězd"} : {one: "star", other: "stars"})}</span>
+			<span>{plural(lang, forks, lang === "cs" ? {one: "fork", few: "forky", other: "forků"} : {one: "fork", other: "forks"})}</span>
 		</div>
 	</div>
 

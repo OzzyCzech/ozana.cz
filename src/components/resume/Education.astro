@@ -1,17 +1,27 @@
+---
+import { getLang } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const t = {
+	cs: {heading: "Vzdělání", school: "VŠB – Technická univerzita Ostrava", program: "Obor:", programName: "Geodézie a kartografie, geoinformatika", degree: "Titul:", degreeName: "Ing. (geoinformatika)", secondary: "Elektronické počítačové systémy"},
+	en: {heading: "Education", school: "VŠB – Technical University of Ostrava", program: "Program:", programName: "Geodesy and Cartography, Geoinformatics", degree: "Degree:", degreeName: "Master's degree (MSc., Geoinformatics)", secondary: "Electronic computer systems"},
+}[lang];
+---
 <section>
-	<h2 class="section-title mb-4">Education</h2>
+	<h2 class="section-title mb-4">{t.heading}</h2>
 	<div class="space-y-4">
 		<article>
-			<h3 class="text-base font-semibold text-slate-900">VŠB &ndash; Technical University of Ostrava</h3>
+			<h3 class="text-base font-semibold text-slate-900">{t.school}</h3>
 			<p class="text-base text-muted-foreground">2002 – 2007</p>
 			<ul class="mt-2 space-y-1 text-base text-slate-600">
-				<li><span class="font-medium text-slate-700">Program:</span> <a href="https://www.hgf.vsb.cz/548/en/" target="_blank" rel="noopener">Geodesy and Cartography, Geoinformatics</a></li>
-				<li><span class="font-medium text-slate-700">Degree:</span> Master's degree (MSc., Geoinformatics)</li>
+				<li><span class="font-medium text-slate-700">{t.program}</span> <a href="https://www.hgf.vsb.cz/548/en/" target="_blank" rel="noopener">{t.programName}</a></li>
+				<li><span class="font-medium text-slate-700">{t.degree}</span> {t.degreeName}</li>
 			</ul>
 		</article>
 		<article>
 			<h3 class="text-base font-semibold text-slate-900">SPŠE Rožnov pod Radhoštěm</h3>
-			<p class="text-base text-muted-foreground">1997 – 2001: Electronic computer systems</p>
+			<p class="text-base text-muted-foreground">1997 – 2001: {t.secondary}</p>
 		</article>
 	</div>
 </section>

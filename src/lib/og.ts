@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import satori from "satori";
 import sharp from "sharp";
+import { PAGES } from "./i18n";
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -21,17 +22,17 @@ export interface OgPage {
 	footer?: string;
 }
 
+const FOOTER_CS = "Full-stack vývojář · Praha";
+
 export const OG_PAGES: OgPage[] = [
-	{
-		slug: "home",
-		pathname: "/",
-		headline: "Roman Ožana",
-		subline: "Full-Stack Developer",
-		footer: "Prague · Czech Republic",
-	},
-	{slug: "projects", pathname: "/projects/", headline: "Projects", subline: "& open source"},
-	{slug: "resume", pathname: "/resume/", headline: "Resume", subline: "building since 2009"},
-	{slug: "contact", pathname: "/contact/", headline: "Contact", subline: "let's get in touch"},
+	{slug: "home", pathname: PAGES.home.cs, headline: "Roman Ožana", subline: "full-stack vývojář", footer: "Praha · Česká republika"},
+	{slug: "projekty", pathname: PAGES.projects.cs, headline: "Projekty", subline: "a open source", footer: FOOTER_CS},
+	{slug: "zivotopis", pathname: PAGES.resume.cs, headline: "Životopis", subline: "Web tvořím od roku 2009", footer: FOOTER_CS},
+	{slug: "kontakt", pathname: PAGES.contact.cs, headline: "Kontakt", subline: "pište, volejte", footer: FOOTER_CS},
+	{slug: "home-en", pathname: PAGES.home.en, headline: "Roman Ožana", subline: "Full-Stack Developer", footer: "Prague · Czech Republic"},
+	{slug: "projects", pathname: PAGES.projects.en, headline: "Projects", subline: "& open source"},
+	{slug: "resume", pathname: PAGES.resume.en, headline: "Resume", subline: "building since 2009"},
+	{slug: "contact", pathname: PAGES.contact.en, headline: "Contact", subline: "let's get in touch"},
 ];
 
 export const ogImagePath = (pathname: string): string => {

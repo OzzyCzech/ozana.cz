@@ -1,15 +1,32 @@
 ---
-const phrases = [
-	'Full Stack Developer',
-	'Front-end Developer',
-	'Javascript Developer',
-	'Back-end Developer',
-	'PHP Developer',
-	'Freelancer',
-	'Open Source Contributor',
-	'WordPress Expert',
-	'AI Operator',
-];
+import { getLang } from "../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const phrases = {
+	cs: [
+		'Full-stack vývojář',
+		'Front-end vývojář',
+		'JavaScript vývojář',
+		'Back-end vývojář',
+		'PHP vývojář',
+		'Freelancer',
+		'Přispěvatel do open source',
+		'Expert na WordPress',
+		'Operátor AI',
+	],
+	en: [
+		'Full Stack Developer',
+		'Front-end Developer',
+		'Javascript Developer',
+		'Back-end Developer',
+		'PHP Developer',
+		'Freelancer',
+		'Open Source Contributor',
+		'WordPress Expert',
+		'AI Operator',
+	],
+}[lang];
 ---
 
 <h2 class="text-2xl">

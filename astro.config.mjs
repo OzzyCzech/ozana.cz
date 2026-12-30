@@ -8,6 +8,17 @@ export default defineConfig({
 	site: "https://ozana.cz",
 	trailingSlash: "always",
 	prefetch: true,
+	// Czech lives at the root, English under /en/. Localised slugs are paired in src/lib/i18n.ts.
+	i18n: {
+		locales: ["cs", "en"],
+		defaultLocale: "cs",
+	},
+	// addresses from when the site was English only
+	redirects: {
+		"/projects": "/en/projects/",
+		"/resume": "/en/resume/",
+		"/contact": "/en/contact/",
+	},
 	security: {
 		// Astro hashes every <script> and <style> it renders and emits the policy as a
 		// <meta> tag per page. frame-ancestors can't live in a meta tag, see vercel.json.

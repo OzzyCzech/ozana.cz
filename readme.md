@@ -16,6 +16,15 @@ pnpm build && pnpm preview    # production build + preview
 ```
 
 
+## Languages
+
+Czech lives at the root, English under `/en/` (Astro i18n). Each page is one component in
+`src/components/pages/` holding the texts of both languages; the routes in `src/pages/` only render it.
+`src/lib/i18n.ts` pairs the addresses. Work experience is in `src/content/jobs/<lang>/`.
+
+On Vercel, `/` redirects to `/en/` for browsers that list neither Czech nor Slovak, unless the visitor
+picked a language with the switch in the footer (cookie `lang`). See `vercel.json`.
+
 ## Resources
 
 - [Astro](https://astro.build/)
@@ -28,9 +37,9 @@ integration: on every push to `main`, every Monday at 05:00 UTC (to refresh GitH
 articles and years of experience) and by hand via *Run workflow*. Pull requests and other branches
 get a preview deployment.
 
-The workflow runs `vercel build`, prints `/resume/` from that build to `cv.pdf` with Playwright
-(`bin/cv.mjs`, driving the Google Chrome preinstalled on the runner) and ships it with `vercel deploy --prebuilt`. `cv.pdf` is not in the repository;
-`make resume` generates it locally.
+The workflow runs `vercel build`, prints `/en/resume/` to `cv.pdf` and `/zivotopis/` to `zivotopis.pdf` from that build with Playwright
+(`bin/cv.mjs`, driving the Google Chrome preinstalled on the runner) and ships it with `vercel deploy --prebuilt`. The PDFs are not in the repository;
+`make resume` generates them locally.
 
 Repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 

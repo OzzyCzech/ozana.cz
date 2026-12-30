@@ -1,6 +1,9 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import { fetchArticles } from "../../lib/zdrojak";
+import { getLang } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 
 /** Newest articles from the Zdroják author feed; an even count keeps the two-column grid balanced. */
 const articles = (await fetchArticles()).slice(0, 12);
@@ -8,17 +11,18 @@ const articles = (await fetchArticles()).slice(0, 12);
 const NEW_FOR_DAYS = 60;
 const isNew = (published: string) => Date.now() - Date.parse(published) < NEW_FOR_DAYS * 24 * 60 * 60 * 1000;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-/** "3 Sep 2026": always a three-letter month, Intl gives "Sept" for September. */
+/** "3. 9. 2026" or "3 Sep 2026": always a three-letter month, Intl gives "Sept" for September. */
 const formatDate = (published: string) => {
 	const date = new Date(published);
+	if (lang === "cs") return `${date.getUTCDate()}. ${date.getUTCMonth() + 1}. ${date.getUTCFullYear()}`;
 	return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 };
 ---
 <section class="mt-12 pt-12 border-t border-slate-200">
 
 	<div class="flex items-baseline justify-between gap-4 mb-2">
-		<h2 class="section-title">Latest Articles</h2>
-		<span class="text-sm text-slate-600">on <a href="https://zdrojak.cz/" target="_blank" rel="noopener" class="link">Zdroják.cz</a></span>
+		<h2 class="section-title">{lang === "cs" ? "Nejnovější články" : "Latest Articles"}</h2>
+		<span class="text-sm text-slate-600">{lang === "cs" ? "na" : "on"} <a href="https://zdrojak.cz/" target="_blank" rel="noopener" class="link">Zdroják.cz</a></span>
 	</div>
 
 	<ol class="grid grid-cols-1 md:grid-cols-2 md:gap-x-10">
@@ -27,8 +31,8 @@ const formatDate = (published: string) => {
 				<a href={url} target="_blank" rel="noopener" class="article-link group">
 					<time datetime={published} class="article-date">{formatDate(published)}</time>
 					<span class="flex-1 leading-snug">
-						{title}
-						{isNew(published) && <span class="badge badge-new ml-2">New</span>}
+						<span lang="cs">{title}</span>
+						{isNew(published) && <span class="badge badge-new ml-2">{lang === "cs" ? "Nové" : "New"}</span>}
 					</span>
 					<ArrowUpRight class="size-4 shrink-0 mt-1 text-slate-400 opacity-0 -translate-x-1 transition group-hover:opacity-100 group-hover:translate-x-0 motion-reduce:transition-none" aria-hidden="true"/>
 				</a>
@@ -38,7 +42,7 @@ const formatDate = (published: string) => {
 
 	<div class="text-center mt-8">
 		<a href="https://zdrojak.cz/autori/roman-ozana/" target="_blank" rel="noopener" class="btn-ghost">
-			All articles on Zdroják.cz
+			{lang === "cs" ? "Všechny články na Zdroják.cz" : "All articles on Zdroják.cz"}
 		</a>
 	</div>
 

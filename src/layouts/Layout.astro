@@ -2,6 +2,7 @@
 import '../styles/global.css';
 
 import { OG_HEIGHT, OG_WIDTH, ogImagePath } from "../lib/og";
+import { findTranslations, getLang } from "../lib/i18n";
 
 export interface Props {
 	title: string;
@@ -23,11 +24,13 @@ import Backdrop from "../components/Backdrop.astro";
 const site = Astro.site ?? new URL("https://ozana.cz");
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(pathname, site);
+const lang = getLang(Astro.currentLocale);
+const translations = findTranslations(pathname);
 const ogImage = new URL(image ?? ogImagePath(pathname), site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -35,6 +38,13 @@ const ogImage = new URL(image ?? ogImagePath(pathname), site);
 	<link rel="apple-touch-icon" href="/favicon.png"/>
 	<meta name="theme-color" content="#ffffff"/>
 	<link rel="canonical" href={canonical}/>
+	{translations && (
+		<Fragment>
+			<link rel="alternate" hreflang="cs" href={new URL(translations.cs, site)}/>
+			<link rel="alternate" hreflang="en" href={new URL(translations.en, site)}/>
+			<link rel="alternate" hreflang="x-default" href={new URL(translations.en, site)}/>
+		</Fragment>
+	)}
 	<link rel="author" href="/humans.txt"/>
 	<title>{title}</title>
 	<meta name="description" content={description}/>
@@ -44,7 +54,7 @@ const ogImage = new URL(image ?? ogImagePath(pathname), site);
 
 	<meta property="og:type" content="website"/>
 	<meta property="og:site_name" content="Roman Ožana"/>
-	<meta property="og:locale" content="en_US"/>
+	<meta property="og:locale" content={lang === "cs" ? "cs_CZ" : "en_US"}/>
 	<meta property="og:url" content={canonical}/>
 	<meta property="og:title" content={title}/>
 	<meta property="og:description" content={description}/>
@@ -89,7 +99,7 @@ const ogImage = new URL(image ?? ogImagePath(pathname), site);
 </head>
 <body class="font-sans bg-white print:bg-transparent text-slate-900 antialiased leading-normal tracking-normal relative isolate grid min-h-screen grid-rows-[auto_1fr_auto]">
 <Backdrop/>
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-slate-800 focus:text-white focus:rounded-md focus:text-sm focus:font-medium">Skip to content</a>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-slate-800 focus:text-white focus:rounded-md focus:text-sm focus:font-medium">{lang === "cs" ? "Přeskočit na obsah" : "Skip to content"}</a>
 <slot/>
 <SpeedInsights/>
 </body>

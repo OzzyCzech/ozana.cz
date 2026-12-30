@@ -1,9 +1,12 @@
 ---
 import GitHubRepo from "./GitHubRepo.astro";
+import { getLang } from "../../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 ---
 <section class="mt-12 pt-12 border-t border-slate-200">
 
-	<h2 class="section-title mb-4">Featured npm Packages</h2>
+	<h2 class="section-title mb-4">{lang === "cs" ? "Vybrané balíčky pro npm" : "Featured npm Packages"}</h2>
 
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 items-start">
 		<GitHubRepo url="https://github.com/OzzyCzech/mock-to-openapi" />
@@ -29,7 +32,7 @@ import GitHubRepo from "./GitHubRepo.astro";
 			rel="noopener"
 			class="btn-ghost"
 		>
-			View on npm
+			{lang === "cs" ? "Zobrazit na npm" : "View on npm"}
 		</a>
 	</div>
 
@@ -37,7 +40,7 @@ import GitHubRepo from "./GitHubRepo.astro";
 
 <section class="mt-12 pt-12 border-t border-slate-200">
 
-	<h2 class="section-title mb-4">Featured PHP Packages</h2>
+	<h2 class="section-title mb-4">{lang === "cs" ? "Vybrané balíčky pro PHP" : "Featured PHP Packages"}</h2>
 
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 items-start">
 		<GitHubRepo url="https://github.com/OzzyCzech/potrans" />
@@ -53,7 +56,7 @@ import GitHubRepo from "./GitHubRepo.astro";
 			rel="noopener"
 			class="btn-ghost"
 		>
-			View Packagist
+			{lang === "cs" ? "Zobrazit na Packagistu" : "View Packagist"}
 		</a>
 	</div>
 

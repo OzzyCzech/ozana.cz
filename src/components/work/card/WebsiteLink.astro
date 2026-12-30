@@ -1,15 +1,17 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
+import { getLang } from "../../../lib/i18n";
 
 export interface Props {
 	href: string;
 }
 const {href} = Astro.props as Props;
+const lang = getLang(Astro.currentLocale);
 ---
 <div class="mt-4">
 	<a href={href} target="_blank" rel="noopener" class="link inline-flex items-center gap-1 font-medium text-slate-900">
 		<slot/>
 		<ArrowUpRight class="size-4 text-slate-500" aria-hidden="true"/>
-		<span class="sr-only">(opens in a new tab)</span>
+		<span class="sr-only">{lang === "cs" ? "(otevře se v novém panelu)" : "(opens in a new tab)"}</span>
 	</a>
 </div>

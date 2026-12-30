@@ -35,7 +35,7 @@
       ]
     },
     {
-      "source": "/cv.pdf",
+      "source": "/(cv|zivotopis).pdf",
       "headers": [
         {
           "key": "Content-Disposition",
@@ -45,6 +45,30 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "cookie", "key": "lang", "value": "en" }
+      ],
+      "missing": [
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        { "type": "header", "key": "accept-language", "value": "[a-zA-Z].*" }
+      ],
+      "missing": [
+        { "type": "header", "key": "accept-language", "value": "(.*[, ])?(cs|sk)([-,;].*)?" },
+        { "type": "cookie", "key": "lang" },
+        { "type": "header", "key": "sec-fetch-site", "value": "same-origin" }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
     {
       "source": "/git",
       "destination": "https://github.com/OzzyCzech",

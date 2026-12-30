@@ -1,5 +1,8 @@
 ---
 import { fetchArticles } from "../../lib/zdrojak";
+import { getLang, PAGES, plural } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
 
 const articles = await fetchArticles();
 const [latest] = articles;
@@ -12,25 +15,41 @@ const packages = [
 ];
 ---
 <section class="print:break-inside-avoid">
-	<h2 class="section-title pb-4 border-b border-slate-200">Open Source &amp; Writing</h2>
+	<h2 class="section-title pb-4 border-b border-slate-200">{lang === "cs" ? "Open source a psaní" : "Open Source & Writing"}</h2>
 
 	<div class="grid gap-6 pt-8 print:pt-4 md:grid-cols-2 md:gap-10">
 		<div>
 			<h3 class="font-semibold tracking-tight text-slate-900">Open source</h3>
 			<p class="mt-2 leading-relaxed text-slate-600">
-				Author and maintainer of open-source packages for JavaScript, PHP and Rust, including{' '}
+				{lang === "cs"
+					? 'Jsem autorem a správcem open-source balíčků pro JavaScript, PHP a Rust, například '
+					: 'Author and maintainer of open-source packages for JavaScript, PHP and Rust, including '}
 				{packages.map(({name, href}, i) => (
-					<>{i > 0 && (i === packages.length - 1 ? ' and ' : ', ')}<a href={href} target="_blank" rel="noopener" class="link">{name}</a></>
+					<>{i > 0 && (i === packages.length - 1 ? (lang === "cs" ? ' a ' : ' and ') : ', ')}<a href={href} target="_blank" rel="noopener" class="link">{name}</a></>
 				))}.{' '}
-				<span class="print:hidden">All of them on <a href="/projects/" class="link">Projects</a>.</span>
+				<span class="print:hidden">
+					{lang === "cs"
+						? <>Všechny najdete v&nbsp;<a href={PAGES.projects.cs} class="link">Projektech</a>.</>
+						: <>All of them on <a href={PAGES.projects.en} class="link">Projects</a>.</>}
+				</span>
 			</p>
 		</div>
 		<div>
-			<h3 class="font-semibold tracking-tight text-slate-900">Writing</h3>
+			<h3 class="font-semibold tracking-tight text-slate-900">{lang === "cs" ? "Psaní" : "Writing"}</h3>
 			<p class="mt-2 leading-relaxed text-slate-600">
-				I write for <a href="https://zdrojak.cz/autori/roman-ozana/" target="_blank" rel="noopener" class="link">Zdroják.cz</a>, a Czech
-				developer magazine, about web development, DevOps and security, with {articles.length} articles so far.{' '}
-				{latest && <>The latest: <a href={latest.url} target="_blank" rel="noopener" class="link">{latest.title}</a>.</>}
+				{lang === "cs" ? (
+					<Fragment>
+						Pro český magazín <a href="https://zdrojak.cz/autori/roman-ozana/" target="_blank" rel="noopener" class="link">Zdroják.cz</a> píšu
+						o&nbsp;vývoji webu, DevOps a&nbsp;bezpečnosti. Zatím mi tam vyšlo {plural(lang, articles.length, {one: "článek", few: "články", other: "článků"})}.{' '}
+						{latest && <>Nejnovější: <a href={latest.url} target="_blank" rel="noopener" class="link">{latest.title}</a>.</>}
+					</Fragment>
+				) : (
+					<Fragment>
+						I write for <a href="https://zdrojak.cz/autori/roman-ozana/" target="_blank" rel="noopener" class="link">Zdroják.cz</a>, a Czech
+						developer magazine, about web development, DevOps and security, with {articles.length} articles so far.{' '}
+						{latest && <>The latest: <a href={latest.url} target="_blank" rel="noopener" class="link" lang="cs">{latest.title}</a>.</>}
+					</Fragment>
+				)}
 			</p>
 		</div>
 	</div>

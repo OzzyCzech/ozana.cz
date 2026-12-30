@@ -1,17 +1,27 @@
+---
+import { getLang } from "../../lib/i18n";
+
+const lang = getLang(Astro.currentLocale);
+
+const t = {
+	cs: {
+		heading: "Jazyky",
+		languages: [["Čeština", "Rodilý mluvčí"], ["Angličtina", "Komunikativní"], ["Němčina", "Začátečník"]],
+	},
+	en: {
+		heading: "Spoken Languages",
+		languages: [["Czech", "Native"], ["English", "Communicative"], ["German", "Beginner"]],
+	},
+}[lang];
+---
 <section>
-	<h2 class="section-title mb-4">Spoken Languages</h2>
+	<h2 class="section-title mb-4">{t.heading}</h2>
 	<div class="space-y-2">
-		<div class="flex items-center justify-between">
-			<span class="text-base font-medium text-slate-700">Czech</span>
-			<span class="text-sm text-slate-600">Native</span>
-		</div>
-		<div class="flex items-center justify-between">
-			<span class="text-base font-medium text-slate-700">English</span>
-			<span class="text-sm text-slate-600">Communicative</span>
-		</div>
-		<div class="flex items-center justify-between">
-			<span class="text-base font-medium text-slate-700">German</span>
-			<span class="text-sm text-slate-600">Beginner</span>
-		</div>
+		{t.languages.map(([name, level]) => (
+			<div class="flex items-center justify-between">
+				<span class="text-base font-medium text-slate-700">{name}</span>
+				<span class="text-sm text-slate-600">{level}</span>
+			</div>
+		))}
 	</div>
 </section>

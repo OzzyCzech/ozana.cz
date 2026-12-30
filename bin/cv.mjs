@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Prints the resume page of a built site to cv.pdf.
+ * Prints both resume pages of a built site: English to cv.pdf, Czech to zivotopis.pdf.
  *
  *   node bin/cv.mjs [static-dir]     (default: .vercel/output/static)
  *
- * Serves the static output on a random local port, opens /resume/ in headless
- * Chrome with print media and writes <static-dir>/cv.pdf, so the PDF always
+ * Serves the static output on a random local port, opens each resume in headless
+ * Chrome with print media and writes the PDF to <static-dir>, so it always
  * comes from the exact build that gets deployed. Exits non-zero on any failure,
  * a missing or stale PDF must never ship silently.
  *
@@ -19,6 +19,11 @@ import { extname, join, normalize, resolve } from "node:path";
 import { chromium } from "playwright";
 
 const root = resolve(process.argv[2] ?? ".vercel/output/static");
+
+const RESUMES = [
+	["/en/resume/", "cv.pdf"],
+	["/zivotopis/", "zivotopis.pdf"],
+];
 
 const TYPES = {
 	".html": "text/html; charset=utf-8",
@@ -55,27 +60,31 @@ const {port} = /** @type {import("node:net").AddressInfo} */ (server.address());
 
 const browser = await chromium.launch({channel: "chrome"});
 try {
-	const page = await browser.newPage();
 	// /_vercel/* only exists on Vercel (image optimisation, analytics); everything else must load
 	const onVercelOnly = (url) => new URL(url).pathname.startsWith("/_vercel/");
-	const failed = [];
-	page.on("requestfailed", (request) => {
-		if (!onVercelOnly(request.url())) failed.push(request.url());
-	});
-	page.on("response", (response) => {
-		if (response.status() >= 400 && !onVercelOnly(response.url())) failed.push(`${response.status()} ${response.url()}`);
-	});
 
-	await page.emulateMedia({media: "print"});
-	const response = await page.goto(`http://127.0.0.1:${port}/resume/`, {waitUntil: "networkidle"});
-	if (!response?.ok()) throw new Error(`/resume/ answered ${response?.status()}`);
-	await page.evaluate(() => document.fonts.ready);
-	if (failed.length) throw new Error(`resources failed to load:\n  ${failed.join("\n  ")}`);
+	for (const [path, name] of RESUMES) {
+		const page = await browser.newPage();
+		const failed = [];
+		page.on("requestfailed", (request) => {
+			if (!onVercelOnly(request.url())) failed.push(request.url());
+		});
+		page.on("response", (response) => {
+			if (response.status() >= 400 && !onVercelOnly(response.url())) failed.push(`${response.status()} ${response.url()}`);
+		});
 
-	const pdf = await page.pdf({preferCSSPageSize: true, printBackground: true});
-	const out = join(root, "cv.pdf");
-	await writeFile(out, pdf);
-	console.log(`cv.pdf: ${(pdf.byteLength / 1024).toFixed(0)} KB → ${out}`);
+		await page.emulateMedia({media: "print"});
+		const response = await page.goto(`http://127.0.0.1:${port}${path}`, {waitUntil: "networkidle"});
+		if (!response?.ok()) throw new Error(`${path} answered ${response?.status()}`);
+		await page.evaluate(() => document.fonts.ready);
+		if (failed.length) throw new Error(`resources failed to load:\n  ${failed.join("\n  ")}`);
+
+		const pdf = await page.pdf({preferCSSPageSize: true, printBackground: true});
+		const out = join(root, name);
+		await writeFile(out, pdf);
+		await page.close();
+		console.log(`${name}: ${(pdf.byteLength / 1024).toFixed(0)} KB → ${out}`);
+	}
 } finally {
 	await browser.close();
 	server.close();

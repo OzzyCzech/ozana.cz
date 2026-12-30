@@ -97,6 +97,16 @@
 		}
 	}
 
+	@page cs {
+		@bottom-right {
+			content: "Ing. Roman Ožana · Životopis · " counter(page) " / " counter(pages);
+		}
+	}
+
+	html:lang(cs) body {
+		page: cs;
+	}
+
 	body {
 		font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
 	}
